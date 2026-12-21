@@ -1,0 +1,147 @@
+body {
+            margin: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #111 0%, #000 70%);
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(180deg, #111, #000);
+            border-bottom: 1px solid #222;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .mods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .mod-card {
+            background: linear-gradient(180deg, #1a1a1a, #0e0e0e);
+            border: 1px solid #222;
+            border-radius: 14px;
+            padding: 20px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mod-card:hover {
+            transform: translateY(-5px);
+            border-color: #e63946;
+            box-shadow: 0 10px 30px rgba(230,57,70,0.25);
+        }
+
+        .mod-card h3 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .mod-card span {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .mod-card a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            background: #e63946;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .mod-card a:hover {
+            background: #ff4d5a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            font-size: 13px;
+            border-top: 1px solid #222;
+        }
+        /* ===== NEON TITLE ===== */
+
+.server-title {
+  font-size: 44px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+/* Базовый неон */
+.neon span {
+  text-shadow:
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 40px rgba(255,255,255,0.2);
+}
+
+/* Цвета */
+.tag.ua {
+  color: #4da3ff;
+}
+
+.name {
+  color: #ffffff;
+  text-shadow:
+    0 0 8px #ffffff,
+    0 0 18px #ffffff,
+    0 0 35px rgba(255,255,255,0.4);
+}
+
+.mode {
+  color: #3aff6f;
+}
+
+.pvp {
+  color: #e63946;
+}
+
+.bots {
+  color: #ffa500;
+}
+
+/* Анимация */
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 5px currentColor,
+      0 0 15px currentColor,
+      0 0 30px rgba(255,255,255,0.2);
+  }
+  50% {
+    text-shadow:
+      0 0 10px currentColor,
+      0 0 25px currentColor,
+      0 0 50px rgba(255,255,255,0.35);
+  }
+}
+
+.neon span {
+  animation: neonPulse 2.5s infinite ease-in-out;
+}

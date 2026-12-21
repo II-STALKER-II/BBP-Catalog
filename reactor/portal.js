@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),pages={profile:'Кабінет гравця',market:'Маркет BBP',map:'Карта і маршрут',wiki:'Вікі сервера',events:'Центр подій',mining:'Майнінг',clan:'Загін',rank:'Рейтинг',admin:'Оголошення'}
+const $=id=>document.getElementById(id),pages={model:'3D-моделі',studio:'3D-студія',bank:'Банк',garage:'Гараж',awards:'Досягнення',bridge:'FD WebBridge',profile:'Кабінет гравця',market:'Маркет BBP',map:'Карта і маршрут',wiki:'Вікі сервера',events:'Центр подій',mining:'Майнінг',clan:'Загін',rank:'Рейтинг',admin:'Оголошення'}
 const get=(k,d='')=>JSON.parse(localStorage.getItem('fd_'+k)??JSON.stringify(d)),put=(k,x)=>localStorage.setItem('fd_'+k,JSON.stringify(x))
 function box(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
 function show(html){$('view').innerHTML=html}
@@ -80,11 +80,11 @@ function admin(){
 }
 function render(){
  let k=location.hash.slice(1);if(!Object.hasOwn(pages,k))k='profile'
- $('links').innerHTML=Object.entries(pages).map(([id,n],i)=>'<a class="'+(k===id?'current':'')+'" href="#'+id+'">0'+(i+1)+'　'+n+'</a>').join('')
- $('title').textContent=pages[k];document.title=pages[k]+' | FINAL DAWN';$('badge').textContent='FD　/　REACTOR 3.1'
+ $('links').innerHTML=Object.entries(pages).map(([id,n],i)=>'<a class="'+(k===id?'current':'')+'" href="#'+id+'">'+String(i+1).padStart(2,'0')+'　'+n+'</a>').join('')
+ $('title').textContent=pages[k];document.title=pages[k]+' | FINAL DAWN';$('badge').textContent='FD　/　REACTOR 6.0'
  $('view').onchange=$('view').oninput=null
- ;({profile,market,map:mapPage,wiki,events,mining,clan,rank,admin})[k]()
- bind();if($('view').oninput)$('view').oninput();window.dispatchEvent(new Event('portalpage'));if(k==='map')$('km').dispatchEvent(new Event('input'))
+ ;({model,studio,bank,garage,awards,bridge,profile,market,map:mapPage,wiki,events,mining,clan,rank,admin})[k]()
+ bind();if($('view').oninput)$('view').oninput();extend(k);if(k==='map')$('km').dispatchEvent(new Event('input'))
  document.querySelector('.current').scrollIntoView({inline:'nearest',block:'nearest'});scrollTo(0,0)
 }
 window.onhashchange=render;render()

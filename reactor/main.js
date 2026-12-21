@@ -19,6 +19,7 @@ document.addEventListener('click',async e=>{
  try{await navigator.clipboard.writeText(value);b.dataset.original ||= b.textContent;b.textContent='Скопійовано ✓';clearTimeout(b.timeout);b.timeout=setTimeout(()=>b.textContent=b.dataset.original,1800)}catch{prompt('Скопіюй адресу',value)}
 })
 async function monitor(){
+ try{const u=new URL(JSON.parse(localStorage.fd_apiPath||'null'));if(u.protocol==='https:'&&u.pathname==='/v1/status'&&!u.search&&!u.hash){const r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(4000)});const d=await r.json();if(r.ok&&Number.isInteger(d.online)&&Math.abs(Date.now()-Date.parse(d.updated))<100000){$('status').textContent='Онлайн · '+d.online+' · '+d.world+' · '+d.hour+':'+String(d.minute).padStart(2,'0');return}}}catch{}
  try{
  const res=await fetch('https://api.battlemetrics.com/servers?filter[game]=dayz&filter[search]=178.159.214.232',{signal:AbortSignal.timeout(7000)})
  const server=(await res.json()).data.find(({attributes:s})=>s.ip==='178.159.214.232'&&+s.port===2300)?.attributes

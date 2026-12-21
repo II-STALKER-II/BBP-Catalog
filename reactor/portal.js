@@ -62,12 +62,12 @@ function events(){
 }
 function mining(){
  show('<p>Оцінка за твоїми ігровими показниками. Введи всі суми в одній валюті.</p><div class="cols">'+box('Обладнання',field('cards','Кількість відеокарт',1,'number')+field('income','Дохід однієї карти за годину','','number')+field('hours','Годин роботи на добу',24,'number'))+box('Витрати',field('power','Споживання всієї ферми, Вт','','number')+field('rate','Ціна за кВт·год','','number')+'<output id="calc"></output>')+'</div>')
- const calc=()=>{let a=Array.from(document.querySelectorAll('#view input'),el=>el.value===''?NaN:+el.value),[n,d,h,p,r]=a,net=(n*d-p*r/1000)*h;$('calc').textContent=a.every(v=>Number.isFinite(v)&&v>=0)&&h<=24&&Number.isInteger(n)?'За добу · '+net.toFixed(2)+'\nЗа 30 днів · '+(30*net).toFixed(2):'Заповни всі поля. Годин на добу — до 24.'}
+ const calc=()=>{let a=Array.from(document.querySelectorAll('#view input[data-save]'),el=>el.value===''?NaN:+el.value),[n,d,h,p,r]=a,net=(n*d-p*r/1000)*h;$('calc').textContent=a.every(v=>Number.isFinite(v)&&v>=0)&&h<=24&&Number.isInteger(n)?'За добу · '+net.toFixed(2)+'\nЗа 30 днів · '+(30*net).toFixed(2):'Заповни всі поля. Годин на добу — до 24.'}
  $('view').oninput=calc;calc()
 }
 function clan(){
  show('<p>Підготуй оголошення для свого загону. Публікуй його самостійно в Discord.</p>'+box('Збір загону',field('group','Назва загону')+field('goal','Мета виходу')+field('meeting','Місце та час збору')+field('roles','Кого шукаємо')+'<button id="recruit">Скопіювати оголошення</button>'))
- $('recruit').onclick=()=>copy(Array.from(document.querySelectorAll('#view input'),i=>i.parentElement.textContent+' · '+i.value).join('\n'),$('recruit'))
+ $('recruit').onclick=()=>copy(Array.from(document.querySelectorAll('#view input[data-save]'),i=>i.parentElement.textContent+' · '+i.value).join('\n'),$('recruit'))
 }
 function rank(){
  show('<p>Локальний рейтинг за списком результатів. Дані з ігрового сервера ще не надходять. Встав рядки у форматі «нік;бали».</p><textarea id="scores" aria-label="Результати" placeholder="Нік;бали"></textarea><button id="sort">Побудувати рейтинг</button><output id="table"></output>')

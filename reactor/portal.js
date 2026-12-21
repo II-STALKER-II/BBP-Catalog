@@ -8,7 +8,7 @@ function checks(k,names){return names.map((n,i)=>'<label><input type="checkbox" 
 document.onchange=e=>{if(e.target.dataset.check)put(e.target.dataset.check,e.target.checked)}
 async function copy(text,b){try{await navigator.clipboard.writeText(text);b.textContent='Скопійовано ✓'}catch{prompt('Скопіюй текст',text)}}
 function profile(){
- show('<p>Особистий записник. Усі дані зберігаються лише в цьому браузері.</p><div class="cols">'+box('Мій персонаж',field('nick','Нікнейм')+field('group','Назва загону')+'<label>Мої цілі<textarea data-save id="notes"></textarea></label>')+box('Перший вихід',checks('task',['Знайти воду й їжу','Підготувати бинти','Зібрати теплий одяг','Знайти укриття','Визначити місце збору'])+'<output id="done"></output><a class="link" href="./#start">Як підключитися →</a>')+'</div>')
+ show('<article><h2>Кабінет Steam</h2><p>Тестовий вхід. Сервіс може бути тимчасово недоступний. Підтверджуй вхід лише на steamcommunity.com для final-dawn-steam.santer8.workers.dev.</p><a class="cta" href="https://final-dawn-steam.santer8.workers.dev/">Відкрити кабінет Steam ↗</a></article><p>Локальний записник доступний без входу. Записи нижче зберігаються в цьому браузері окремо від Steam.</p><div class="cols">'+box('Мій персонаж',field('nick','Нікнейм')+field('group','Назва загону')+'<label>Мої цілі<textarea data-save id="notes"></textarea></label>')+box('Перший вихід',checks('task',['Знайти воду й їжу','Підготувати бинти','Зібрати теплий одяг','Знайти укриття','Визначити місце збору'])+'<output id="done"></output><a class="link" href="./#start">Як підключитися →</a>')+'</div>')
  const progress=()=>$('done').textContent=document.querySelectorAll(':checked[type=checkbox]').length+' / 5 виконано'
  $('view').onchange=progress;progress()
 }

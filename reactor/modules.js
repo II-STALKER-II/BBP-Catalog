@@ -48,12 +48,12 @@ function extend(k){
  }
 }
 function bridge(){
- show('<p>FD WebBridge читає зведення з мода сервера. Вкажи адресу власного HTTPS API або вибери fd-status.json. Доступ до файлів сервера сайт не отримує.</p>'+box('Стан сервера','<label>Адреса API<input id="apiPath" type="url" placeholder="https://…/v1/status"></label><button id="sync">Оновити</button><label>Зведення з диска<input id="snapshot" type="file" accept=".json"></label><output id="stats"></output>')+'<a class="cta" href="FDWebBridge.zip" download>Завантажити серверний комплект</a>')
+ show('<p>FD WebBridge читає зведення з мода сервера. Натисни «Оновити» для перевірки API або вибери fd-status.json. Доступ до файлів сервера сайт не отримує.</p>'+box('Стан сервера','<label>Адреса API<input id="apiPath" type="url" placeholder="https://…/v1/status"></label><button id="sync">Оновити</button><label>Зведення з диска<input id="snapshot" type="file" accept=".json"></label><output id="stats"></output>')+'<a class="cta" href="FDWebBridge.zip" download>Завантажити серверний комплект</a>')
  let out=$('stats')
  function display(d){if(!Number.isInteger(d.online)||d.online<0||typeof d.world!=='string')throw Error()
  out.textContent=d.world+' · Гравців у зведенні: '+d.online+' · Час у грі '+String(d.hour).padStart(2,'0')+':'+String(d.minute).padStart(2,'0')+(d.updated?' · '+new Date(d.updated).toLocaleString('uk-UA'):' · файл без перевірки актуальності')}
- $('apiPath').value=get('apiPath','')
+ $('apiPath').value=get('apiPath','https://hood-variable-vehicles-director.trycloudflare.com/v1/status')
  $('sync').onclick=async()=>{try{let u=new URL($('apiPath').value);if(u.protocol!=='https:'||u.pathname!=='/v1/status'||u.search||u.hash||u.username||u.password)throw Error()
- let r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)});if(!r.ok)throw Error();display(await r.json());put('apiPath',u.href)}catch{out.textContent='Немає свіжого зведення. Перевір HTTPS, доступ і адресу /v1/status.'}}
+ let r=await fetch(u,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(7000)});if(!r.ok)throw Error();const d=await r.json();if(!(Math.abs(Date.now()-Date.parse(d.updated))<100000))throw Error();display(d);if(u.href==='https://hood-variable-vehicles-director.trycloudflare.com/v1/status')localStorage.removeItem('fd_apiPath');else put('apiPath',u.href)}catch{out.textContent='Немає свіжого зведення. Перевір HTTPS, доступ і адресу /v1/status.'}}
  $('snapshot').onchange=async e=>{try{display(JSON.parse(await e.target.files[0].text()))}catch{out.textContent='Некоректне зведення.'}}
 }

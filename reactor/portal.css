@@ -38,3 +38,11 @@ body[data-theme=frost] .snow{opacity:1}body[data-theme=ash] .snow{filter:sepia(1
 #liveTop span:first-child{color:var(--lamp)}
 #liveTop span+span{padding-left:14px;border-left:1px solid #ffffff44}
 @media(max-width:600px){#liveTop{font-size:clamp(13px,3.7vw,17px);gap:7px;padding:9px;margin-bottom:10px;flex-wrap:wrap}#liveTop span+span{padding-left:7px}.intro{max-width:100%}}
+
+.skin{display:flex;align-items:center;gap:9px;font:15px FD;color:var(--g)}
+.skin select{width:auto;cursor:pointer;color:var(--g);font:15px FD;padding:8px 6px;border:1px solid var(--g);border-radius:4px;background:#0c130f;color-scheme:dark}
+.skin select:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:1350px){.skin{font-size:0;gap:0}header:has(.skin) nav{gap:1.25vw;font-size:15px}}
+@media(max-width:1100px){header:has(.skin) nav:not(.open){display:none}header:has(.skin) #menu{display:block;font-size:25px;margin-left:10px}header:has(.skin) nav.open{display:flex;position:absolute;top:100%;left:0;width:100%;height:auto;background:#090d0c;padding:20px;flex-direction:column;gap:18px}.skin{margin-left:auto}.skin+.discord{margin-left:12px}}
+@media(max-width:600px){.skin select{font-size:13px;padding:7px 2px}.skin+.discord{font-size:0;gap:0;padding:7px;margin-left:6px}.skin+.discord svg{display:block;width:21px}header:has(.skin) #menu{margin-left:4px;padding:3px}.skin{min-width:0}header:has(.skin) .brand{white-space:nowrap;font-size:18px}}
+@media(max-width:390px){header:has(.skin) .brand svg{display:none}}

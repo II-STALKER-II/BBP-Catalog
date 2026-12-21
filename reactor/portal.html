@@ -1,5 +1,14 @@
-<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FINAL DAWN | Портал</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portal.css?v=6"><body>
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FINAL DAWN | Портал</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portal.css?v=6"><style>.atlas{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:18px}
+#island{display:block;width:100%;aspect-ratio:1;background:radial-gradient(#173732,#081514);outline:1px solid #425846;touch-action:none;cursor:crosshair;margin:10px 0}
+#island text{font:17px FD;fill:#d2dfda;stroke:#091111;stroke-width:4;paint-order:stroke;user-select:none}
+#filters{display:flex;gap:20px;flex-wrap:wrap;font:17px FD}
+#zoneList button{width:100%;text-align:left;border:0;color:white;background:#17201c;margin:3px 0;padding:8px 10px}
+#hub #zoneList button:hover{background:#263d30;color:var(--g)}
+#zoneList small{display:block;font:14px Arial;margin-top:5px}
+#cursorPos{min-height:40px;font-size:15px}
+@media(max-width:1120px){.atlas{grid-template-columns:1fr}#zoneList{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:4px}}
+</style><body>
 <header><a href="./" class="brand">← FINAL DAWN</a><a class="link" href="catalog.html">BBP Catalog</a><a class="discord" href="https://discord.gg/Cvxahhk8fR">Discord</a></header>
 <div class="bar"><a href="./">Головна</a> / REACTOR 6.0 <select aria-label="Оформлення" id="theme"><option value="reactor">🟢 REACTOR</option><option value="frost">🔵 FROST</option><option value="ash">🟠 APOCALYPSE</option></select></div>
 <main id="hub"><aside id="links"></aside><section><strong id="badge"></strong><h1 id="title"></h1><div id="view"></div></section></main>
-<footer>FINAL DAWN / 6.0 <a href="./">На головну ↑</a></footer><script src="theme.js"></script><script src="modules.js?v=62"></script><script src="studio.js?v=6"></script><script src="portal.js?v=6.0.1"></script></body></html>
+<footer>FINAL DAWN / 6.0 <a href="./">На головну ↑</a></footer><script src="theme.js"></script><script src="modules.js?v=62"></script><script src="studio.js?v=6"></script><script src="portal.js?v=zone1"></script></body></html>

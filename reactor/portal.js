@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),pages={model:'3D-моделі',studio:'3D-студія',bank:'Банк',garage:'Гараж',awards:'Досягнення',bridge:'FD WebBridge',profile:'Кабінет гравця',market:'Маркет BBP',map:'Карта і маршрут',wiki:'Вікі сервера',events:'Центр подій',mining:'Майнінг',clan:'Загін',rank:'Рейтинг',admin:'Оголошення'}
+const $=id=>document.getElementById(id),pages={model:'3D-моделі',studio:'3D-студія',bank:'Банк',garage:'Гараж',awards:'Досягнення',bridge:'FD WebBridge',profile:'Кабінет гравця',market:'Маркет BBP',map:'Карта Deer Isle',wiki:'Вікі сервера',events:'Центр подій',mining:'Майнінг',clan:'Загін',rank:'Рейтинг',admin:'Оголошення'}
 const get=(k,d='')=>JSON.parse(localStorage.getItem('fd_'+k)??JSON.stringify(d)),put=(k,x)=>localStorage.setItem('fd_'+k,JSON.stringify(x))
 function box(title,body){return '<article><h2>'+title+'</h2>'+body+'</article>'}
 function show(html){$('view').innerHTML=html}
@@ -32,17 +32,95 @@ async function market(){
  }draw()
 }
 function mapPage(){
- show('<p>Планувальник маршруту. Завантаж квадратну карту Deer Isle без полів, введи ширину місцевості та натискай на карту. Без зображення доступна координатна сітка.</p><label>Карта з пристрою<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>'+field('km','Ширина карти, км','','number')+'<div id="chart"></div><output id="distance"></output><button id="undo">Прибрати останню точку</button><button id="coords">Копіювати маршрут</button><p>Точки зберігаються локально. Після перезавантаження зображення потрібно вибрати повторно. Початок координат унизу ліворуч.</p>')
- const points=get('points',[]),chart=$('chart')
- $('file').onchange=()=>{let f=$('file').files[0];if(f)chart.style.backgroundImage='url('+URL.createObjectURL(f)+')',chart.style.backgroundSize='100% 100%'}
- function draw(){
- chart.replaceChildren();let length=0,k=Math.max(0,+$('km').value)*1000
- let rows=points.map(([x,y],i)=>{let el=document.createElement('span');el.style.left=x*100+'%';el.style.top=y*100+'%';el.textContent=i+1;chart.append(el);if(i)length+=Math.hypot(x-points[i-1][0],y-points[i-1][1]);return (i+1)+'. X '+Math.round(x*k)+' / Z '+Math.round((1-y)*k)})
- $('distance').textContent=k?['Маршрут · '+Math.round(length*k)+' м',...rows].join('\n'):'Для розрахунку відстані вкажи ширину карти.'
- $('coords').disabled=!k||!points.length;put('points',points)
+ const zones=[["Барига",2,3576.969970703125,8433.2998046875,100],["Драконій острів",2,1794.0799560546875,6719.8701171875,500],["K.M.U.C",1,7137.89990234375,11611.599609375,500],["UFO",1,9532.169921875,15260.2998046875,1300],["Аеропорт",1,5518.919921875,3467.929931640625,1000],["Арктика",1,14447.7001953125,14280.099609375,2400],["Архіпелаг",1,2680.7099609375,13769.400390625,1000],["Везувій",1,13998,2156.93994140625,1300],["Мінібункер",1,6569.10009765625,10914.400390625,100],["Псі-зона · Рифи",1,13818.599609375,11153.2998046875,130],["Торгова зона",5,5624.77001953125,5382.9501953125,150]], W=16384,types={1:'PvP',2:'PvE',5:'Безпечна'},colors={1:'#ff7768',2:'#a4fd45',5:'#67dfff'}
+ show(`<p>Deer Isle · 16 384 × 16 384 м · Статичні зони FDZone. Поза ними базовий режим PvE. Динамічні події та таймери можуть змінювати правила. Перевіряй індикатор у грі.</p>
+ <div id="filters"></div>
+ <div class="atlas"><div><div class="tools"><button id="minus" aria-label="Зменшити">−</button><button id="allMap">Уся карта</button><button id="plus" aria-label="Збільшити">＋</button></div>
+ <svg id="island" viewBox="0 0 840 840" aria-label="Координатна схема Deer Isle"></svg>
+ <div id="cursorPos">Натисни на схему, щоб додати точку. Перетягни для переміщення.</div>
+ <output id="distance"></output><button id="undo">Назад</button><button id="coords">Копіювати маршрут</button>
+ <details><summary>Власна підкладка</summary><label>Квадратна карта без полів, північ угорі. Файл залишається у браузері.<input id="underlay" type="file" accept="image/png,image/jpeg,image/webp"></label></details>
+ </div><div><label>Знайти зону<input id="zoneQuery" type="search" placeholder="Назва або тип…"></label><div id="zoneList"></div></div></div>
+ <p>Лінія показує пряму відстань між точками без урахування рельєфу. Червоним позначено відрізки, які перетинають PvP.</p>`)
+ const svg=$('island'),active=new Set([1,2,5]), pts=get('points',[]), bg=new Image()
+ let scale=1,cx=W/2,cz=W/2,drag=null,selected=-1,photo=''
+ const unit=()=>840*scale/W,X=x=>420+(x-cx)*unit(),Y=z=>420-(z-cz)*unit()
+ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
+ function focus(x,z,s){
+  scale=clamp(s,1,32);let h=W/scale/2
+  cx=clamp(x,h,W-h);cz=clamp(z,h,W-h);draw()
  }
- chart.onclick=e=>{let r=chart.getBoundingClientRect();points.push([(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]);draw()}
- $('km').addEventListener('input',draw);$('undo').onclick=()=>{points.pop();draw()};$('coords').onclick=()=>copy($('distance').textContent,$('coords'));draw()
+ function world(e){
+ const r=svg.getBoundingClientRect()
+ return [clamp(cx+((e.clientX-r.left)/r.width-.5)*W/scale,0,W),clamp(cz-((e.clientY-r.top)/r.height-.5)*W/scale,0,W)]
+ }
+ function risk(x,z,a,b){
+ return zones.some(([,t,h,k,r])=>{
+ if(t!==1)return false
+ const dx=a-x,dz=b-z,u=clamp(((h-x)*dx+(k-z)*dz)/(dx*dx+dz*dz||1),0,1)
+ return Math.hypot(x+dx*u-h,z+dz*u-k)<=r})
+ }
+ function draw(){
+ let html=photo?'<image x="'+X(0)+'" y="'+Y(W)+'" width="'+840*scale+'" height="'+840*scale+'" href="'+photo+'"/>':''
+ const step=2048/scale
+ for(let i=0;i<=8*scale;i++){
+ let x=X(i*step),y=Y(i*step)
+ if(x>0&&x<840)html+='<path d="M'+x+' 0v840" stroke="#9bbbac44"/><text x="'+(x+3)+'" y="833">'+Math.round(i*step)+'</text>'
+ if(y>0&&y<840)html+='<path d="M0 '+y+'h840" stroke="#9bbbac44"/><text x="4" y="'+(y-4)+'">'+Math.round(i*step)+'</text>'
+ }
+ let labels=''
+ zones.forEach(([name,t,x,z,r],i)=>{
+ if(!active.has(t))return
+ let a=X(x),b=Y(z),c=colors[t],rad=unit()*r
+ html+='<circle cx="'+a+'" cy="'+b+'" r="'+rad+'" stroke="'+c+'" stroke-width="'+(selected===i?5:2)+'" fill="'+c+'" fill-opacity=".2"/><circle cx="'+a+'" cy="'+b+'" r="4" fill="'+c+'"/>'
+ if(a>=0&&a<=840&&b>=0&&b<=840)labels+='<text style="fill:'+c+';font-size:21px" text-anchor="'+(a>650?'end':'start')+'" x="'+(a+(a>650?-9:9))+'" y="'+(b+(i===8?20:-9))+'">'+name+'</text>'
+ })
+ let len=0,danger=false,marks=''
+ pts.forEach(([u,v],i)=>{
+ const x=u*W,z=(1-v)*W
+ if(i){let [m,n]=pts[i-1],a=m*W,b=(1-n)*W,red=risk(x,z,a,b);danger||=red;len+=Math.hypot(x-a,z-b)
+ html+='<path d="M'+X(a)+' '+Y(b)+'L'+X(x)+' '+Y(z)+'" stroke="'+(red?'#ff3939':'white')+'" stroke-width="4"/>'}
+ marks+='<circle cx="'+X(x)+'" cy="'+Y(z)+'" r="14" fill="#fff"/><text text-anchor="middle" style="fill:#101710;stroke:none" x="'+X(x)+'" y="'+(Y(z)+6)+'">'+(i+1)+'</text>'
+ })
+ svg.innerHTML=html+labels+marks+'<text x="14" y="27">↑ N　×'+scale+'</text>'
+ $('distance').textContent=pts.length+' точок · '+Math.round(len)+' м'+(danger?' · Увага! Маршрут через PvP':'')
+ $('undo').disabled=$('coords').disabled=!pts.length
+ }
+ function add(x,z){pts.push([x/W,1-z/W]);put('points',pts);draw()}
+ function list(){
+ let host=$('zoneList');host.replaceChildren()
+ zones.forEach(([name,t,x,z,r],i)=>{
+ if(!active.has(t)||!(name+' '+types[t]).toLowerCase().includes($('zoneQuery').value.trim().toLowerCase()))return
+ const btn=document.createElement('button');btn.style.borderLeft='4px solid '+colors[t]
+ btn.textContent=name+' · '+types[t]
+ const info=document.createElement('small');info.textContent='X '+Math.round(x)+' · Z '+Math.round(z)+' · R '+r+' м';btn.append(info)
+ btn.onclick=()=>{selected=i;focus(x,z,r>1000?2:r>300?4:16);svg.scrollIntoView({block:'center'});$('cursorPos').textContent=name+' · центр зони, радіус '+r+' м';list()}
+ host.append(btn)
+ if(selected===i){let b=document.createElement('button');b.textContent='＋ Центр у маршрут';b.onclick=()=>add(x,z);host.append(b)}
+ })
+ if(!host.children.length)host.textContent='Збігів немає'
+ }
+ for(let t of [1,2,5]){
+ let l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=true;l.style.color=colors[t]
+ l.append(b,types[t]+' · '+zones.filter(r=>r[1]===t).length);$('filters').append(l)
+ b.onchange=()=>{if(b.checked)active.add(t);else active.delete(t);list();draw()}
+ }
+ $('zoneQuery').oninput=list
+ svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cz]}
+ svg.onpointermove=e=>{
+ if(drag){let k=W/scale/svg.getBoundingClientRect().width;focus(drag[2]-(e.clientX-drag[0])*k,drag[3]+(e.clientY-drag[1])*k,scale)}
+ let [x,z]=world(e);$('cursorPos').textContent='X '+Math.round(x)+' · Z '+Math.round(z)+'　'+zones.filter(([,t,a,b,r])=>Math.hypot(x-a,z-b)<=r).map(([name,t])=>name+' · '+types[t]).join(', ')
+ }
+ svg.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5)add(...world(e));drag=null}
+ svg.onpointercancel=()=>drag=null
+ $('plus').onclick=()=>focus(cx,cz,scale*2);$('minus').onclick=()=>focus(cx,cz,scale/2)
+ $('allMap').onclick=()=>{selected=-1;focus(W/2,W/2,1);list()}
+ $('undo').onclick=()=>{pts.pop();put('points',pts);draw()}
+ $('coords').onclick=()=>copy(pts.map(([x,y],i)=>(i+1)+'. X '+Math.round(W*x)+' / Z '+Math.round((1-y)*W)).join('\n'),$('coords'))
+ $('underlay').onchange=e=>{const f=e.target.files[0];if(!f)return
+ bg.onload=()=>{if(bg.width!==bg.height){$('cursorPos').textContent='Потрібна квадратна карта';return}photo=bg.src;draw()}
+ bg.src=URL.createObjectURL(f)}
+ list();draw()
 }
 const guides=[
  ['Підключення до DayZ','У лаунчері відкрий Direct Connect. IP 178.159.214.232, порт 2300. Дочекайся встановлення модів.'],
@@ -84,7 +162,7 @@ function render(){
  $('title').textContent=pages[k];document.title=pages[k]+' | FINAL DAWN';$('badge').textContent='FD　/　REACTOR 6.0'
  $('view').onchange=$('view').oninput=null
  ;({model,studio,bank,garage,awards,bridge,profile,market,map:mapPage,wiki,events,mining,clan,rank,admin})[k]()
- bind();if($('view').oninput)$('view').oninput();extend(k);if(k==='map')$('km').dispatchEvent(new Event('input'))
+ bind();if($('view').oninput)$('view').oninput();extend(k);
  document.querySelector('.current').scrollIntoView({inline:'nearest',block:'nearest'});scrollTo(0,0)
 }
 window.onhashchange=render;render()

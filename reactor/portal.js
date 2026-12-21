@@ -73,8 +73,8 @@ function mapPage(){
  let key='di-'+zoom+'-'+i+'-'+k,img=$(key)
  if(!img){img=new Image();img.id=key;img.alt='';img.referrerPolicy='no-referrer'
  img.onload=img.onerror=()=>{if(!img.isConnected||layer.hidden)return
- state.textContent=Array.from(layer.children).some(t=>t.complete&&!t.naturalWidth)?'Не всі плитки доступні. Можна вибрати власну карту.':'Топографія'}
- img.src='https://maps.izurvive.com/maps/DeerIsle-Top/4.9.0/tiles/'+zoom+'/'+i+'/'+k+'.webp'
+ state.textContent=Array.from(layer.children).some(t=>t.complete&&!t.naturalWidth)?'Не всі плитки доступні. Можна вибрати власну карту.':'Супутникова карта'}
+ img.src='https://maps.izurvive.com/maps/DeerIsle-Sat/4.9.0/tiles/'+zoom+'/'+i+'/'+k+'.webp'
  layer.append(img)}
  keep.add(key)
  img.style.cssText='left:'+X(i*w)/8.4+'%;top:'+Y(W-k*w)/8.4+'%;width:'+((side+.4)/8.4)+'%;height:'+((side+.4)/8.4)+'%'
@@ -155,7 +155,7 @@ function mapPage(){
  $('undo').onclick=()=>{pts.pop();put('points',pts);draw()}
  $('coords').onclick=()=>copy(pts.map(([x,y],i)=>(i+1)+'. X '+Math.round(W*x)+' / Z '+Math.round((1-y)*W)).join('\n'),$('coords'))
  $('underlay').onchange=e=>{const f=e.target.files[0];if(!f)return
- bg.onload=()=>{if(bg.width!==bg.height){$('cursorPos').textContent='Потрібна квадратна карта';return}photo=bg.src;$('layer').textContent='До топографії';draw()}
+ bg.onload=()=>{if(bg.width!==bg.height){$('cursorPos').textContent='Потрібна квадратна карта';return}photo=bg.src;$('layer').textContent='До супутникової карти';draw()}
  bg.src=URL.createObjectURL(f)}
  list();draw()
 }

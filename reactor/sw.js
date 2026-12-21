@@ -1,5 +1,5 @@
 const key='fd-reactor-7.0'
-const local='index.html mods.html vehicles.html rules.html app.webmanifest style.css portal.css reactor7.css theme.js app7.js main.js fd192.png fd512.png ram.webp truck.webp bike.webp isle.webp tiles.webp Oswald_700Bold.ttf'.split(' ').map(f=>new URL(f,self.registration.scope).href)
+const local='workshop/1559212036.webp workshop/2545327648.webp workshop/1828439124.webp workshop/2276010135.webp workshop/2651195301.webp workshop/2116157322.webp workshop/2572331007.webp workshop/1602372402.webp workshop/1710977250.webp workshop/2937138060.webp workshop/3858988297.webp workshop/3650413923.webp workshop/3650419938.webp workshop/3650420724.webp workshop/3650421522.webp workshop/3650425662.webp workshop/3650428508.webp workshop/3650427217.webp workshop/3848577095.webp index.html mods.html vehicles.html rules.html app.webmanifest style.css portal.css reactor7.css theme.js app7.js main.js fd192.png fd512.png ram.webp truck.webp bike.webp isle.webp tiles.webp Oswald_700Bold.ttf'.split(' ').map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(local)).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{

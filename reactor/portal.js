@@ -32,22 +32,23 @@ async function market(){
  }draw()
 }
 function mapPage(){
- const zones=[["Барига",2,3576.969970703125,8433.2998046875,100],["Драконій острів",2,1794.0799560546875,6719.8701171875,500],["K.M.U.C",1,7137.89990234375,11611.599609375,500],["UFO",1,9532.169921875,15260.2998046875,1300],["Аеропорт",1,5518.919921875,3467.929931640625,1000],["Арктика",1,14447.7001953125,14280.099609375,2400],["Архіпелаг",1,2680.7099609375,13769.400390625,1000],["Везувій",1,13998,2156.93994140625,1300],["Мінібункер",1,6569.10009765625,10914.400390625,100],["Псі-зона · Рифи",1,13818.599609375,11153.2998046875,130],["Торгова зона",5,5624.77001953125,5382.9501953125,150]], W=16384,types={1:'PvP',2:'PvE',5:'Безпечна'},colors={1:'#ff7768',2:'#a4fd45',5:'#67dfff'}
- show(`<p>Deer Isle · 16 384 × 16 384 м · Статичні зони FDZone. Поза ними базовий режим PvE. Динамічні події та таймери можуть змінювати правила. Перевіряй індикатор у грі.</p>
+ const zones=[["Барига",2,3576.969970703125,8433.2998046875,100],["Драконій острів",2,1794.0799560546875,6719.8701171875,500],["K.M.U.C",1,7137.89990234375,11611.599609375,500],["UFO",1,9532.169921875,15260.2998046875,1300],["Аеропорт",1,5518.919921875,3467.929931640625,1000],["Арктика",1,14447.7001953125,14280.099609375,2400],["Архіпелаг",1,2680.7099609375,13769.400390625,1000],["Везувій",1,13998,2156.93994140625,1300],["Мінібункер",1,6569.10009765625,10914.400390625,100],["Псі-зона · Рифи",1,13818.599609375,11153.2998046875,130],["Торгова зона",5,5624.77001953125,5382.9501953125,150],["Барига · Niki",6,3575.852051,8435.126953,0],["Чорний ринок",7,10726,6135.709961,0],["Човни",7,7150.609863,5233.439941,0],["Риболовля",7,5230.160156,5370.209961,0],["KART · Linda",6,5617.79541,5392.286621,0],["Припаси",7,5635.640137,5389.029785,0],["Зброя",7,5649.540039,5432.97998,0],["Аксесуари",7,5669.080078,5386.390137,0],["Одяг",7,5668.27002,5421.02002,0],["Одяг II",7,5671.839844,5418.029785,0],["Транспорт",7,5614.350098,5408.529785,0],["Медицина",7,5677.02002,5404.660156,0],["Полювання",7,5684.319824,5383.009766,0],["Будівництво",7,5665.120117,5387.459961,0],["Автозапчастини",7,5599.689941,5376.200195,0],["Авіація",7,5701.470215,5397.790039,0],["FD · Guo",6,5595.533203,5352.984863,0],["Персональна скриня",8,5632.799805,5390.089844,0],["P2P · Irena",6,5632.12207,5378.806152,0],["Крафтовий стіл",8,6579.856934,10857.902344,0],["Платформа 1",8,3495.392578,12446.21875,0],["Платформа 2",8,1661.781616,12714.797852,0]], W=16384,types={1:'PvP',2:'PvE',5:'Безпечна',6:'NPC',7:'Автомати',8:'Об’єкти'},colors={1:'#ff7768',2:'#a4fd45',5:'#67dfff',6:'#ffda55',7:'#f5a9ff',8:'#a7bfff'}
+ show(`<p>Deer Isle · 16 384 × 16 384 м · Зони FDZone та точки Expansion. Поза ними базовий режим PvE. Динамічні події та таймери можуть змінювати правила. Перевіряй індикатор у грі.</p>
  <div id="filters"></div>
  <div class="atlas"><div><div class="tools"><button id="minus" aria-label="Зменшити">−</button><button id="allMap">Уся карта</button><button id="plus" aria-label="Збільшити">＋</button></div>
- <svg id="island" viewBox="0 0 840 840" aria-label="Координатна схема Deer Isle"></svg>
- <div id="cursorPos">Натисни на схему, щоб додати точку. Перетягни для переміщення.</div>
+ <button id="tradeFocus">Торгова зона</button><button id="layer">Без карти</button>
+ <div id="mapFrame"><div id="tilesDI"></div><svg id="island" viewBox="0 0 840 840" aria-label="Координатна схема Deer Isle"></svg></div><small id="tileState"></small> <a class="link" href="https://www.izurvive.com/deerIsle/" target="_blank" rel="noopener">Карта · iZurvive ↗</a>
+ <div id="cursorPos">Цифра — група точок. N — NPC, ₴ — автомат, ◆ — об’єкт. Натисни на карту для маршруту.</div>
  <output id="distance"></output><button id="undo">Назад</button><button id="coords">Копіювати маршрут</button>
  <details><summary>Власна підкладка</summary><label>Квадратна карта без полів, північ угорі. Файл залишається у браузері.<input id="underlay" type="file" accept="image/png,image/jpeg,image/webp"></label></details>
  </div><div><label>Знайти зону<input id="zoneQuery" type="search" placeholder="Назва або тип…"></label><div id="zoneList"></div></div></div>
  <p>Лінія показує пряму відстань між точками без урахування рельєфу. Червоним позначено відрізки, які перетинають PvP.</p>`)
- const svg=$('island'),active=new Set([1,2,5]), pts=get('points',[]), bg=new Image()
+ const svg=$('island'),active=new Set([1,2,5,6,7,8]), pts=get('points',[]), bg=new Image()
  let scale=1,cx=W/2,cz=W/2,drag=null,selected=-1,photo=''
  const unit=()=>840*scale/W,X=x=>420+(x-cx)*unit(),Y=z=>420-(z-cz)*unit()
  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v))
  function focus(x,z,s){
-  scale=clamp(s,1,32);let h=W/scale/2
+  scale=clamp(s,1,256);let h=W/scale/2
   cx=clamp(x,h,W-h);cz=clamp(z,h,W-h);draw()
  }
  function world(e){
@@ -60,7 +61,30 @@ function mapPage(){
  const dx=a-x,dz=b-z,u=clamp(((h-x)*dx+(k-z)*dz)/(dx*dx+dz*dz||1),0,1)
  return Math.hypot(x+dx*u-h,z+dz*u-k)<=r})
  }
+ let terrain=true
+ const layer=$('tilesDI'),state=$('tileState')
+ function tiles(){
+ layer.hidden=!terrain||!!photo
+ if(layer.hidden){state.textContent=photo?'Власна карта':'Координатна сітка';return}
+ const zoom=Math.min(6,2+Math.log2(scale)),n=2**zoom,w=W/n,side=840*scale/n
+ const keep=new Set()
+ for(let i=Math.max(0,Math.floor((cx-W/(2*scale))/w));i<Math.min(n,Math.ceil((cx+W/(2*scale))/w));i++)
+ for(let k=Math.max(0,Math.floor((W-cz-W/(2*scale))/w));k<Math.min(n,Math.ceil((W-cz+W/(2*scale))/w));k++){
+ let key='di-'+zoom+'-'+i+'-'+k,img=$(key)
+ if(!img){img=new Image();img.id=key;img.alt='';img.referrerPolicy='no-referrer'
+ img.onload=img.onerror=()=>{if(!img.isConnected||layer.hidden)return
+ state.textContent=Array.from(layer.children).some(t=>t.complete&&!t.naturalWidth)?'Не всі плитки доступні. Можна вибрати власну карту.':'Топографія'}
+ img.src='https://maps.izurvive.com/maps/DeerIsle-Top/4.9.0/tiles/'+zoom+'/'+i+'/'+k+'.webp'
+ layer.append(img)}
+ keep.add(key)
+ img.style.cssText='left:'+X(i*w)/8.4+'%;top:'+Y(W-k*w)/8.4+'%;width:'+((side+.4)/8.4)+'%;height:'+((side+.4)/8.4)+'%'
+ }
+ for(let img of Array.from(layer.children))if(!keep.has(img.id))img.remove()
+ }
+ $('layer').onclick=()=>{if(photo){URL.revokeObjectURL(photo);photo='';$('underlay').value='';terrain=true}else terrain=!terrain;$('layer').textContent=terrain?'Без карти':'Показати карту';draw()}
+ $('tradeFocus').onclick=()=>{selected=10;focus(5640,5395,64);list()}
  function draw(){
+ tiles()
  let html=photo?'<image x="'+X(0)+'" y="'+Y(W)+'" width="'+840*scale+'" height="'+840*scale+'" href="'+photo+'"/>':''
  const step=2048/scale
  for(let i=0;i<=8*scale;i++){
@@ -68,13 +92,26 @@ function mapPage(){
  if(x>0&&x<840)html+='<path d="M'+x+' 0v840" stroke="#9bbbac44"/><text x="'+(x+3)+'" y="833">'+Math.round(i*step)+'</text>'
  if(y>0&&y<840)html+='<path d="M0 '+y+'h840" stroke="#9bbbac44"/><text x="4" y="'+(y-4)+'">'+Math.round(i*step)+'</text>'
  }
- let labels=''
+ let labels='',groups=[]
  zones.forEach(([name,t,x,z,r],i)=>{
  if(!active.has(t))return
  let a=X(x),b=Y(z),c=colors[t],rad=unit()*r
+ if(!r){
+ if(a<0||a>840||b<0||b>840)return
+ let group=groups.find(g=>Math.hypot(g.a-a,g.b-b)<34)
+ if(!group){group={a,b,ids:[]};groups.push(group)}
+ group.ids.push(i);return
+ }
  html+='<circle cx="'+a+'" cy="'+b+'" r="'+rad+'" stroke="'+c+'" stroke-width="'+(selected===i?5:2)+'" fill="'+c+'" fill-opacity=".2"/><circle cx="'+a+'" cy="'+b+'" r="4" fill="'+c+'"/>'
  if(a>=0&&a<=840&&b>=0&&b<=840)labels+='<text style="fill:'+c+';font-size:21px" text-anchor="'+(a>650?'end':'start')+'" x="'+(a+(a>650?-9:9))+'" y="'+(b+(i===8?20:-9))+'">'+name+'</text>'
  })
+ let badges=''
+ for(let g of groups){
+ let i=g.ids.includes(selected)?selected:g.ids[0], [name,t,x,z]=zones[i],a=X(x),b=Y(z),count=g.ids.length
+ const glyph=count>1?count:t===6?'N':t===7?'₴':'◆'
+ badges+='<g data-spot="'+i+'" data-size="'+count+'" style="cursor:pointer"><title>'+g.ids.map(j=>zones[j][0]).join(', ')+'</title><circle cx="'+a+'" cy="'+b+'" r="16" fill="'+colors[t]+'" stroke="'+(selected===i?'white':'#171c1a')+'" stroke-width="3"/><text x="'+a+'" y="'+(b+6)+'" text-anchor="middle" style="stroke:none;fill:#12191b;font-size:19px">'+glyph+'</text></g>'
+ if(i===selected)labels+='<text x="'+(a>600?a-20:a+20)+'" y="'+(b+7)+'" text-anchor="'+(a>600?'end':'start')+'" style="font-size:20px">'+name+'</text>'
+ }
  let len=0,danger=false,marks=''
  pts.forEach(([u,v],i)=>{
  const x=u*W,z=(1-v)*W
@@ -82,7 +119,7 @@ function mapPage(){
  html+='<path d="M'+X(a)+' '+Y(b)+'L'+X(x)+' '+Y(z)+'" stroke="'+(red?'#ff3939':'white')+'" stroke-width="4"/>'}
  marks+='<circle cx="'+X(x)+'" cy="'+Y(z)+'" r="14" fill="#fff"/><text text-anchor="middle" style="fill:#101710;stroke:none" x="'+X(x)+'" y="'+(Y(z)+6)+'">'+(i+1)+'</text>'
  })
- svg.innerHTML=html+labels+marks+'<text x="14" y="27">↑ N　×'+scale+'</text>'
+ svg.innerHTML=html+labels+marks+badges+'<text x="14" y="27">↑ N　×'+scale+'</text>'
  $('distance').textContent=pts.length+' точок · '+Math.round(len)+' м'+(danger?' · Увага! Маршрут через PvP':'')
  $('undo').disabled=$('coords').disabled=!pts.length
  }
@@ -93,32 +130,32 @@ function mapPage(){
  if(!active.has(t)||!(name+' '+types[t]).toLowerCase().includes($('zoneQuery').value.trim().toLowerCase()))return
  const btn=document.createElement('button');btn.style.borderLeft='4px solid '+colors[t]
  btn.textContent=name+' · '+types[t]
- const info=document.createElement('small');info.textContent='X '+Math.round(x)+' · Z '+Math.round(z)+' · R '+r+' м';btn.append(info)
- btn.onclick=()=>{selected=i;focus(x,z,r>1000?2:r>300?4:16);svg.scrollIntoView({block:'center'});$('cursorPos').textContent=name+' · центр зони, радіус '+r+' м';list()}
+ const info=document.createElement('small');info.textContent='X '+Math.round(x)+' · Z '+Math.round(z)+(r?' · R '+r+' м':'');btn.append(info)
+ btn.onclick=()=>{selected=i;focus(x,z,!r?128:r>1000?2:r>300?4:16);svg.scrollIntoView({block:'center'});$('cursorPos').textContent=name+(r?' · радіус '+r+' м':' · X '+Math.round(x)+' · Z '+Math.round(z));list()}
  host.append(btn)
- if(selected===i){let b=document.createElement('button');b.textContent='＋ Центр у маршрут';b.onclick=()=>add(x,z);host.append(b)}
+ if(selected===i){let b=document.createElement('button');b.textContent='＋ До маршруту';b.onclick=()=>add(x,z);host.append(b)}
  })
  if(!host.children.length)host.textContent='Збігів немає'
  }
- for(let t of [1,2,5]){
+ for(let t of [1,2,5,6,7,8]){
  let l=document.createElement('label'),b=document.createElement('input');b.type='checkbox';b.checked=true;l.style.color=colors[t]
  l.append(b,types[t]+' · '+zones.filter(r=>r[1]===t).length);$('filters').append(l)
  b.onchange=()=>{if(b.checked)active.add(t);else active.delete(t);list();draw()}
  }
  $('zoneQuery').oninput=list
- svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cz]}
+ let spot=null;svg.onpointerdown=e=>{spot=e.target.closest('[data-spot]');svg.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,cx,cz]}
  svg.onpointermove=e=>{
  if(drag){let k=W/scale/svg.getBoundingClientRect().width;focus(drag[2]-(e.clientX-drag[0])*k,drag[3]+(e.clientY-drag[1])*k,scale)}
  let [x,z]=world(e);$('cursorPos').textContent='X '+Math.round(x)+' · Z '+Math.round(z)+'　'+zones.filter(([,t,a,b,r])=>Math.hypot(x-a,z-b)<=r).map(([name,t])=>name+' · '+types[t]).join(', ')
  }
- svg.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5)add(...world(e));drag=null}
+ svg.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<5){if(spot){selected=+spot.dataset.spot;const [name,,x,z]=zones[selected];focus(x,z,Number(spot.dataset.size)>1?Math.min(256,Math.max(64,scale*2)):scale);list();$('cursorPos').textContent=name+' · X '+Math.round(x)+' · Z '+Math.round(z)}else add(...world(e))}drag=null}
  svg.onpointercancel=()=>drag=null
  $('plus').onclick=()=>focus(cx,cz,scale*2);$('minus').onclick=()=>focus(cx,cz,scale/2)
  $('allMap').onclick=()=>{selected=-1;focus(W/2,W/2,1);list()}
  $('undo').onclick=()=>{pts.pop();put('points',pts);draw()}
  $('coords').onclick=()=>copy(pts.map(([x,y],i)=>(i+1)+'. X '+Math.round(W*x)+' / Z '+Math.round((1-y)*W)).join('\n'),$('coords'))
  $('underlay').onchange=e=>{const f=e.target.files[0];if(!f)return
- bg.onload=()=>{if(bg.width!==bg.height){$('cursorPos').textContent='Потрібна квадратна карта';return}photo=bg.src;draw()}
+ bg.onload=()=>{if(bg.width!==bg.height){$('cursorPos').textContent='Потрібна квадратна карта';return}photo=bg.src;$('layer').textContent='До топографії';draw()}
  bg.src=URL.createObjectURL(f)}
  list();draw()
 }

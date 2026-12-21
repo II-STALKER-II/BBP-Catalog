@@ -1,0 +1,19 @@
+const key='fd-reactor-7.0'
+const local='index.html mods.html vehicles.html rules.html app.webmanifest style.css portal.css reactor7.css theme.js app7.js main.js fd192.png fd512.png ram.webp truck.webp bike.webp isle.webp tiles.webp Oswald_700Bold.ttf'.split(' ').map(f=>new URL(f,self.registration.scope).href)
+self.addEventListener('install',e=>e.waitUntil(caches.open(key).then(c=>c.addAll(local)).then(()=>self.skipWaiting())))
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+self.addEventListener('fetch',e=>{
+ const req=e.request
+ if(req.method!=='GET'||!req.url.startsWith(self.registration.scope))return
+ const u=new URL(req.url);u.search='';u.hash=''
+ if(u.href===self.registration.scope)u.pathname+='index.html'
+ if(!local.includes(u.href)){
+  if(req.mode==='navigate')e.respondWith(fetch(req).catch(()=>new Response('<meta charset="utf-8"><meta name="viewport" content="width=device-width"><p>Для цього розділу потрібне з’єднання з інтернетом.</p><a href="./">Головна FINAL DAWN</a>',{headers:{'Content-Type':'text/html;charset=UTF-8'}})))
+  return
+ }
+ e.respondWith((async()=>{
+ const cache=await caches.open(key)
+ try{const res=await fetch(req);if(res.ok&&!res.redirected)await cache.put(u.href,res.clone());return res}
+ catch{return await cache.match(u.href)||Response.error()}
+ })())
+})

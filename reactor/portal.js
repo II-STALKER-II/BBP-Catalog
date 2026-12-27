@@ -194,10 +194,11 @@ function render(){
  let k=location.hash.slice(1);if(!Object.hasOwn(pages,k))k='profile'
  const groups=[['Гравець',['profile','bank','garage','awards','clan','rank']],['Світ сервера',['map','events','wiki','mining']],['Будівництво',['market','studio','model']],['Сервіси',['bridge','admin']]]
  $('links').innerHTML=groups.map(([label,ids])=>'<div class="fd-side-group"><h2>'+label+'</h2>'+ids.map(id=>'<a class="'+(k===id?'current':'')+'" '+(k===id?'aria-current="page" ':'')+'href="#'+id+'">'+pages[id]+'<span aria-hidden="true">›</span></a>').join('')+'</div>').join('')
+ document.body.dataset.chapter=k;for(const a of document.querySelectorAll('#nav a')){if(a.hash==='#map'||a.hash==='#profile'){if(a.hash===(k==='map'?'#map':'#profile'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
  $('title').textContent=pages[k];document.title=pages[k]+' | FINAL DAWN';
  $('view').onchange=$('view').oninput=null
  ;({model,studio,bank,garage,awards,bridge,profile,market,map:mapPage,wiki,events,mining,clan,rank,admin})[k]()
  bind();if($('view').oninput)$('view').oninput();extend(k);
  scrollTo(0,0)
 }
-window.onhashchange=render;render()
+window.onhashchange=()=>{if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.startViewTransition(render)}else render()};render()

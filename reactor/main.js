@@ -53,10 +53,10 @@ function tickRestart(){
  }
  lastTick=now
  const seconds=Math.max(0,Math.ceil((target.at-now)/1000))
- $('rlabel').textContent='ДО РЕСТАРТУ'
  $('clock').textContent=countdown(seconds)
  $('nextTime').textContent=target.label+' · Київ'
  $('restart').removeAttribute('data-level')
 }
+$('rlabel').textContent='ДО РЕСТАРТУ'
 tickRestart();setInterval(tickRestart,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickRestart()})

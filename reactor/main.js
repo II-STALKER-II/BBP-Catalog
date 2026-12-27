@@ -35,33 +35,28 @@ async function monitor(){
  }catch{displayLive('unknown','Статус тимчасово недоступний')}
 }
 monitor();setInterval(()=>{if(!document.hidden)monitor()},30000)
-
 const kyivClock=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Kyiv',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
 const slots=['00:00','04:00','08:00','12:00','16:00','20:00']
 function nextSlot(now){
  let at=Math.floor(now/60000)*60000
- for(let i=0;i<360;i++,at+=60000){
-  const label=kyivClock.format(at)
-  if(slots.includes(label))return {at,label}
- }
+ for(let i=0;i<360;i++,at+=60000){const label=kyivClock.format(at);if(slots.includes(label))return {at,label}}
  throw Error('Kyiv schedule')
 }
-function level(sec){return sec<=0?0:sec<=300?5:sec<=600?10:sec<=900?15:30}
 function countdown(sec){return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':')}
-
 let target,lastTick=0
 function tickRestart(){
  const now=Date.now()
  if(!target||now>=target.at+60000||now<lastTick||now-lastTick>60000){
   target=nextSlot(now)
+  if(target.at<now-1000)target=nextSlot(now+60000)
   document.querySelectorAll('#schedule time').forEach(t=>t.classList.toggle('next',t.textContent===target.label))
  }
  lastTick=now
- const seconds=Math.max(0,Math.ceil((target.at-now)/1000)),warning=level(seconds)
+ const seconds=Math.max(0,Math.ceil((target.at-now)/1000))
+ $('rlabel').textContent='ДО РЕСТАРТУ'
  $('clock').textContent=countdown(seconds)
  $('nextTime').textContent=target.label+' · Київ'
- $('restart').dataset.level=warning
- $('rlabel').textContent=warning===0?'Плановий час рестарту':warning<=15?'⚠ До рестарту':'До рестарту'
+ $('restart').removeAttribute('data-level')
 }
 tickRestart();setInterval(tickRestart,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickRestart()})

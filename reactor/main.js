@@ -46,18 +46,18 @@ function countdown(sec){return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%6
 let target,lastTick=0
 function tickRestart(){
  const now=Date.now()
- if(!target||now>=target.at+60000||now<lastTick||now-lastTick>60000){
+ if(!target||now>=target.at+1000||now<lastTick||now-lastTick>60000){
   target=nextSlot(now)
-  if(target.at<now-1000)target=nextSlot(now+60000)
+  if(target.at<=now-1000)target=nextSlot(now+60000)
+  const next=target.label+' · Київ'
+  if($('nextTime').textContent!==next)$('nextTime').textContent=next
   document.querySelectorAll('#schedule time').forEach(t=>t.classList.toggle('next',t.textContent===target.label))
  }
  lastTick=now
  const seconds=Math.max(0,Math.ceil((target.at-now)/1000))
- $('clock').textContent=countdown(seconds)
- $('nextTime').textContent=target.label+' · Київ'
- $('restart').removeAttribute('data-level')
+ const digits=$('clock').firstChild
+ const value=countdown(seconds)
+ if(digits.data!==value)digits.data=value
 }
-$('rlabel').textContent='ДО РЕСТАРТУ'
-$('rlabel').textContent='ДО РЕСТАРТУ'
 tickRestart();setInterval(tickRestart,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickRestart()})

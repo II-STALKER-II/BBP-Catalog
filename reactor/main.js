@@ -58,5 +58,6 @@ function tickRestart(){
  $('restart').removeAttribute('data-level')
 }
 $('rlabel').textContent='ДО РЕСТАРТУ'
+$('rlabel').textContent='ДО РЕСТАРТУ'
 tickRestart();setInterval(tickRestart,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickRestart()})

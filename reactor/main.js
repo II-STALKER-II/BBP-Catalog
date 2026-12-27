@@ -25,7 +25,7 @@ function displayLive(state,...fields){
  $('status').textContent=fields.join(' · ')
 }
 async function monitor(){
- try{const u=new URL(JSON.parse(localStorage.fd_apiPath||'null')||'https://hood-variable-vehicles-director.trycloudflare.com/v1/status');if(u.protocol==='https:'&&u.pathname==='/v1/status'&&!u.search&&!u.hash){const r=await fetch(u,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});const d=await r.json();if(r.ok&&Number.isInteger(d.online)&&Number.isFinite(Date.parse(d.updated))){displayLive('on','Онлайн: '+d.online+' / 50',String(d.world).toLowerCase()==='deerisle'?'Deer Isle':String(d.world),'Час у грі '+String(d.hour).padStart(2,'0')+':'+String(d.minute).padStart(2,'0'));return}}}catch{}
+ try{const u=new URL('https://fd-webbridge-router.santer8.workers.dev/v1/status');if(u.protocol==='https:'&&u.pathname==='/v1/status'&&!u.search&&!u.hash){const r=await fetch(u,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});const d=await r.json();if(r.ok&&Number.isInteger(d.online)&&Number.isFinite(Date.parse(d.updated))&&Math.abs(Date.now()-Date.parse(d.updated))<300000){displayLive('on','Онлайн: '+d.online+' / 50',String(d.world).toLowerCase()==='deerisle'?'Deer Isle':String(d.world),'Час у грі '+String(d.hour).padStart(2,'0')+':'+String(d.minute).padStart(2,'0'));return}}}catch{}
  try{
  const res=await fetch('https://api.battlemetrics.com/servers?filter[game]=dayz&filter[search]=178.159.214.232',{signal:AbortSignal.timeout(12000)})
  const server=(await res.json()).data.find(({attributes:s})=>s.ip==='178.159.214.232'&&+s.port===2300)?.attributes

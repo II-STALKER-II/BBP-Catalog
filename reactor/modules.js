@@ -52,8 +52,8 @@ function bridge(){
  let out=$('stats')
  function display(d){if(!Number.isInteger(d.online)||d.online<0||typeof d.world!=='string')throw Error()
  out.textContent=d.world+' · Гравців у зведенні: '+d.online+' · Час у грі '+String(d.hour).padStart(2,'0')+':'+String(d.minute).padStart(2,'0')+(d.updated?' · '+new Date(d.updated).toLocaleString('uk-UA'):' · файл без перевірки актуальності')}
- $('apiPath').value=get('apiPath','https://hood-variable-vehicles-director.trycloudflare.com/v1/status')
+ $('apiPath').value='https://fd-webbridge-router.santer8.workers.dev/v1/status'
  $('sync').onclick=async()=>{try{let u=new URL($('apiPath').value);if(u.protocol!=='https:'||u.pathname!=='/v1/status'||u.search||u.hash||u.username||u.password)throw Error()
- let r=await fetch(u,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const d=await r.json();if(!(Number.isFinite(Date.parse(d.updated))))throw Error();display(d);if(u.href==='https://hood-variable-vehicles-director.trycloudflare.com/v1/status')localStorage.removeItem('fd_apiPath');else put('apiPath',u.href)}catch(err){out.textContent='API недоступний · '+err.message}}
+ let r=await fetch(u,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const d=await r.json();if(!(Number.isFinite(Date.parse(d.updated))))throw Error();display(d);if(u.href==='https://fd-webbridge-router.santer8.workers.dev/v1/status')localStorage.removeItem('fd_apiPath');else put('apiPath',u.href)}catch(err){out.textContent='API недоступний · '+err.message}}
  $('snapshot').onchange=async e=>{try{display(JSON.parse(await e.target.files[0].text()))}catch{out.textContent='Некоректне зведення.'}}
 }

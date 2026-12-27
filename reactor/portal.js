@@ -184,10 +184,7 @@ function clan(){
  show('<p>Підготуй оголошення для свого загону. Публікуй його самостійно в Discord.</p>'+box('Збір загону',field('group','Назва загону')+field('goal','Мета виходу')+field('meeting','Місце та час збору')+field('roles','Кого шукаємо')+'<button id="recruit">Скопіювати оголошення</button>'))
  $('recruit').onclick=()=>copy(Array.from(document.querySelectorAll('#view input[data-save]'),i=>i.parentElement.textContent+' · '+i.value).join('\n'),$('recruit'))
 }
-function rank(){
- show('<p>Локальний рейтинг за списком результатів. Дані з ігрового сервера ще не надходять. Встав рядки у форматі «нік;бали».</p><textarea id="scores" aria-label="Результати" placeholder="Нік;бали"></textarea><button id="sort">Побудувати рейтинг</button><output id="table"></output>')
- $('sort').onclick=()=>{let a=$('scores').value.trim().split('\n').map(s=>s.split(';'));$('table').textContent=a.some(r=>r.length!==2||!r[0].trim()||!r[1].trim()||!Number.isFinite(+r[1]))?'Перевір рядки. Кожен має містити нік і число через крапку з комою.':a.sort((a,b)=>b[1]-a[1]).map(([n,s],i)=>(i+1)+'　'+n+'　'+s).join('\n')}
-}
+function rank(){show('<article><h2>Жива статистика</h2><p>Переглядай реальні результати виживання, рейтинг та онлайн сервера.</p><a class="cta" href="https://ii-stalker-ii.github.io/FINAL-DAWN/player-stats.html">Відкрити статистику гравців ↗</a></article>')}
 function admin(){
  show('<p>Підготуй оголошення для Discord. Чернетка зберігається тільки на цьому пристрої.</p>'+box('Нове оголошення',field('headline','Заголовок')+'<label>Текст<textarea data-save id="post"></textarea></label><button id="publish">Скопіювати для Discord</button>')+'<h2>Попередній перегляд</h2><output id="preview"></output>')
  const draw=()=>$('preview').textContent=$('headline').value+'\n'+$('post').value
@@ -195,11 +192,12 @@ function admin(){
 }
 function render(){
  let k=location.hash.slice(1);if(!Object.hasOwn(pages,k))k='profile'
- $('links').innerHTML=Object.entries(pages).map(([id,n],i)=>'<a class="'+(k===id?'current':'')+'" href="#'+id+'">'+String(i+1).padStart(2,'0')+'　'+n+'</a>').join('')
- $('title').textContent=pages[k];document.title=pages[k]+' | FINAL DAWN';$('badge').textContent='FD　/　REACTOR 6.0'
+ const groups=[['Гравець',['profile','bank','garage','awards','clan','rank']],['Світ сервера',['map','events','wiki','mining']],['Будівництво',['market','studio','model']],['Сервіси',['bridge','admin']]]
+ $('links').innerHTML=groups.map(([label,ids])=>'<div class="fd-side-group"><h2>'+label+'</h2>'+ids.map(id=>'<a class="'+(k===id?'current':'')+'" '+(k===id?'aria-current="page" ':'')+'href="#'+id+'">'+pages[id]+'<span aria-hidden="true">›</span></a>').join('')+'</div>').join('')
+ $('title').textContent=pages[k];document.title=pages[k]+' | FINAL DAWN';
  $('view').onchange=$('view').oninput=null
  ;({model,studio,bank,garage,awards,bridge,profile,market,map:mapPage,wiki,events,mining,clan,rank,admin})[k]()
  bind();if($('view').oninput)$('view').oninput();extend(k);
- document.querySelector('.current').scrollIntoView({inline:'nearest',block:'nearest'});scrollTo(0,0)
+ scrollTo(0,0)
 }
 window.onhashchange=render;render()

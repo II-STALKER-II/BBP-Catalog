@@ -6,16 +6,12 @@ const dock=document.createElement('div')
 dock.className='fddock'
 dock.setAttribute('role','navigation')
 dock.setAttribute('aria-label','Швидкі переходи')
-;['./','portal.html#map','mods.html','vehicles.html','rules.html'].forEach((url,i)=>{const a=document.createElement('a');a.href=url;a.innerHTML=icon(i)+['Головна','Карта','Моди','Транспорт','Правила'][i];dock.append(a)})
+;['./','portal.html#map','catalog.html','https://ii-stalker-ii.github.io/FINAL-DAWN/player-stats.html','portal.html#profile'].forEach((url,i)=>{const a=document.createElement('a');a.href=url;a.innerHTML=icon(i)+['Головна','Карта','Каталог','Статистика','Кабінет'][i];dock.append(a)})
 function mark(){for(const a of dock.children)a.toggleAttribute('aria-current',a.href.split('?')[0]===location.origin+location.pathname+location.hash)}
 document.body.append(dock);mark();addEventListener('hashchange',mark)
-const menu=document.querySelector('#hub #links')
-if(menu){
-const b=document.createElement('button');b.className='fdmenu';b.setAttribute('aria-controls','links');menu.before(b)
-const mq=matchMedia('(max-width:850px)')
-function set(open){menu.hidden=!open;b.textContent=open?'Згорнути розділи ↑':'Усі розділи порталу ↓';b.setAttribute('aria-expanded',String(open))}
-const reset=()=>set(!mq.matches);reset();mq.addEventListener('change',reset);b.onclick=()=>set(menu.hidden);menu.addEventListener('click',reset);addEventListener('hashchange',reset)
-}
+const menu=document.getElementById('links'),sectionToggle=document.getElementById('sectionToggle')
+if(menu&&sectionToggle){const mq=matchMedia('(max-width:850px)');function set(open){menu.hidden=!open;sectionToggle.textContent=open?'Згорнути розділи ↑':'Усі розділи порталу ↓';sectionToggle.setAttribute('aria-expanded',String(open))}const reset=()=>set(!mq.matches);reset();mq.addEventListener('change',reset);sectionToggle.onclick=()=>set(menu.hidden);menu.addEventListener('click',e=>{if(e.target.closest('a')&&mq.matches)set(false)})}
+const topNav=document.getElementById('nav'),topMenu=document.getElementById('menu');if(topNav&&topMenu&&!document.getElementById('home')){function open(on){topNav.classList.toggle('open',on);topMenu.setAttribute('aria-expanded',String(on))}topMenu.onclick=()=>open(!topNav.classList.contains('open'));topNav.addEventListener('click',()=>open(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)})}
 const pop=document.createElement('dialog');pop.id='fdpop';pop.setAttribute('aria-label','Перегляд');document.body.append(pop)
 function show(el){const close=document.createElement('button');close.textContent='Закрити ×';close.onclick=()=>pop.close();pop.replaceChildren(close,el);pop.showModal()}
 document.querySelectorAll('.fdphoto').forEach(b=>b.onclick=()=>show(b.firstElementChild.cloneNode()))

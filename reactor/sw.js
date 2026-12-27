@@ -13,7 +13,7 @@ self.addEventListener('fetch',e=>{
  }
  e.respondWith((async()=>{
  const cache=await caches.open(key)
- try{const res=await fetch(req);if(res.ok&&!res.redirected)await cache.put(u.href,res.clone());return res}
+ try{const res=await fetch(req,req.mode==='navigate'?{cache:'no-cache'}:undefined);if(res.ok&&!res.redirected)await cache.put(u.href,res.clone());return res}
  catch{return await cache.match(u.href)||Response.error()}
  })())
 })
